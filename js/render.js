@@ -1,5 +1,5 @@
 import { icon } from "./icons.js";
-import { esc, sizedUrl, imgTag, socialUrl, badgeTone as tone } from "./util.js";
+import { esc, sizedUrl, imgTag, socialUrl, safeColor, badgeTone as tone } from "./util.js";
 
 const cssUrl = (u) => `url("${u.replace(/"/g, "%22")}")`;
 
@@ -45,7 +45,7 @@ function countryCard(c) {
     </li>`).join("");
 
   return `
-    <div class="hb-card" role="listitem">
+    <div class="hb-card" role="listitem" style="--accent:${safeColor(c.mapColor, "#4d8dff")}">
       <div class="hb-card__media">
         ${imgTag(c.coverUrl, 'class="hb-card__img" alt="" loading="lazy" decoding="async"', 640)}
         <div class="hb-card__head">
